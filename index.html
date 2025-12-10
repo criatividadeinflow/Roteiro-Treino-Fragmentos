@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teleprompter de Áudio - Bruno</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #E0E0E0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { text-align: center; color: #BB86FC; }
+        .instructions {
+            background: #1E1E1E;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid #03DAC6;
+        }
+        .control-panel {
+            position: sticky;
+            top: 0;
+            background: #121212;
+            padding: 10px 0;
+            z-index: 100;
+            border-bottom: 1px solid #333;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        button.stop-btn {
+            background-color: #CF6679;
+            color: black;
+            font-weight: bold;
+        }
+        .block-title {
+            color: #03DAC6;
+            margin-top: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+        .question-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background-color: #2C2C2C;
+            color: #FFF;
+            border: 1px solid #444;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+        .question-btn:hover { background-color: #3D3D3D; }
+        .question-btn:focus { outline: 2px solid #BB86FC; }
+        .active { background-color: #3700B3 !important; border-color: #6200EE; }
+        
+        /* High contrast focus for accessibility */
+        *:focus { outline: 3px solid #FFFF00; }
+    </style>
+</head>
+<body>
+
+    <h1>🎙️ Roteiro Assistido: Fragmentos</h1>
+
+    <div class="instructions">
+        <p><strong>Modo de Uso:</strong> Clique em uma pergunta. O sistema falará um trecho da resposta e fará uma pausa. <strong>Repita a frase durante a pausa.</strong></p>
+    </div>
+
+    <div class="control-panel">
+        <button class="question-btn stop-btn" onclick="stopAudio()">⏹ PARAR ÁUDIO</button>
+    </div>
+
+    <h2 class="block-title">BLOCO 1 — O NASCIMENTO DOS FRAGMENTOS</h2>
+    
+    <button class="question-btn" onclick="playAnswer(0, this)">1. Qual foi a primeira faísca que deu origem ao livro?</button>
+    <button class="question-btn" onclick="playAnswer(1, this)">2. O livro nasceu mais da imaginação ou de lembranças?</button>
+    <button class="question-btn" onclick="playAnswer(2, this)">3. O tom mítico e trágico: como você encontrou?</button>
+    <button class="question-btn" onclick="playAnswer(3, this)">4. Como escreveu contos que dialogam entre si?</button>
+
+    <h2 class="block-title">BLOCO 2 — MAGIA, SANGUE E SOMBRA</h2>
+    
+    <button class="question-btn" onclick="playAnswer(4, this)">5. A dualidade entre Fogo e Sombra.</button>
+    <button class="question-btn" onclick="playAnswer(5, this)">6. O custo do poder é um comentário sobre a vida real?</button>
+    <button class="question-btn" onclick="playAnswer(6, this)">7. O significado do sangue além da violência.</button>
+    <button class="question-btn" onclick="playAnswer(7, this)">8. Qual personagem representa a luta fogo e sombra?</button>
+
+    <h2 class="block-title">BLOCO 3 — LENDAS, MEMÓRIA E DESTINO</h2>
+
+    <button class="question-btn" onclick="playAnswer(8, this)">9. Quais referências mitológicas te influenciaram?</button>
+    <button class="question-btn" onclick="playAnswer(9, this)">10. Por que reis caídos e magos solitários?</button>
+    <button class="question-btn" onclick="playAnswer(10, this)">11. Por que a memória é tão central?</button>
+    <button class="question-btn" onclick="playAnswer(11, this)">12. O público tem se visto nesse "espelho"?</button>
+
+    <h2 class="block-title">BLOCO 4 — PROCESSO CRIATIVO E FUTURO</h2>
+
+    <button class="question-btn" onclick="playAnswer(12, this)">13. Como foi o processo criativo (ordem dos contos)?</button>
+    <button class="question-btn" onclick="playAnswer(13, this)">14. Se o livro não é um mapa, ele é o quê?</button>
+    <button class="question-btn" onclick="playAnswer(14, this)">15. Qual fragmento foi o mais difícil de escrever?</button>
+    <button class="question-btn" onclick="playAnswer(15, this)">16. O que esperar dos próximos volumes?</button>
+
+    <script>
+        // O símbolo | indica onde o robô vai parar para você falar
+        const scriptData = [
+            // 1. Faísca
+            "A verdadeira origem não foi exatamente uma faísca única. | Mas uma necessidade de abrir passagens. | Eu sempre senti que escrever é, de certa forma, | rasgar pequenas janelas na realidade | para espiar o que está do outro lado. | A ideia central nasceu da sensação persistente | de que existem mundos que não foram perdidos, | apenas esquecidos pelo tempo. | Eu queria capturar esses ecos. | Histórias que não pedem para ser lidas, | mas para ser despertadas.",
+            
+            // 2. Memória vs Imaginação
+            "Ele vive exatamente na fronteira entre os dois. | Os contos são fragmentos de algo maior. | Talvez de uma lembrança que nunca tivemos. | Embora as situações sejam fantásticas, | a emoção por trás delas é muito pessoal. | O medo do esquecimento, | a dor de um sacrifício | ou a busca por identidade | são lembranças humanas universais. | Eu uso a imaginação para construir o cenário, | mas os tijolos são feitos de sentimentos reais.",
+            
+            // 3. Tom Mítico
+            "Veio da observação de que a magia, | tanto na literatura quanto na vida, | carrega um peso inevitável. | Eu não queria escrever contos de fadas | onde tudo se resolve magicamente. | Eu queria que cada história marcasse | como uma cicatriz que pulsa. | O tom trágico surge da inevitabilidade das coisas. | O mítico é a linguagem necessária | para suportar esse peso.",
+            
+            // 4. Estrutura dos Contos
+            "Foi um trabalho delicado de tecelagem. | A estrutura foi pensada para funcionar | como um espelho quebrado. | Você pode pegar um único caco | e ver uma imagem completa nele. | Porém, se você der um passo atrás, | perceberá que todos esses fragmentos | refletem o mesmo céu e as mesmas sombras.",
+            
+            // 5. Fogo e Sombra
+            "Essa dualidade é o motor do livro. | Eu percebi que a luz absoluta | cega tanto quanto a escuridão total. | O fogo representa a vontade, a criação | e a magia que transforma o mundo. | Mas ele sempre consome algo para existir. | A sombra não é o vilão. | Ela é o contrapeso, o abrigo | e, muitas vezes, o preço que se paga pelo poder.",
+            
+            // 6. Custo do Poder
+            "Com certeza. | Na vida, toda escolha implica uma renúncia. | E na minha escrita, a magia torna essa metáfora literal. | Veja a personagem Liora: | ela ganha o conhecimento do cosmos, | mas o preço é perder a memória do rosto da mãe. | A magia não é gratuita; | ela cobra da própria alma de quem a usa.",
+            
+            // 7. Sangue
+            "O sangue no livro é tinta, é selo e é memória. | Eu queria fugir da violência gratuita. | O sangue é a substância que ancora a magia na realidade. | Ele representa a linhagem, | o sacrifício vital | e a conexão inquebrável entre o mago e sua obra.",
+            
+            // 8. Personagem Thaléria
+            "Eu escolheria Thaléria. | Ela se vê diante de uma escolha impossível entre três nomes. | Em vez de se entregar a um dos extremos, | ela escolhe ser fragmento, | aceitando que é feita tanto da luz quanto da sombra. | Ela encarna a mensagem central: | é a coexistência dessas duas forças | que nos torna humanos e livres.",
+            
+            // 9. Referências
+            "Trabalhei muito com a atmosfera da fantasia gótica | e o peso das ruínas históricas. | Minhas raízes bebem profundamente | das mitologias nórdica e eslava, | com seus deuses que sangram e destinos inevitáveis. | A ideia de alquimia também é central, | como uma busca filosófica pela transformação da essência.",
+            
+            // 10. Arquétipos
+            "Porque eles são espelhos | das nossas maiores vulnerabilidades. | O rei caído simboliza a transitoriedade | de tudo o que construímos. | O mago solitário representa o isolamento | que acompanha o conhecimento profundo. | Eles permitem explorar o humano em escala épica.",
+            
+            // 11. Memória Central
+            "A memória é o que nos impede de nos dissolvermos. | No livro, ela é moeda de troca, | é maldição e é salvação. | Esquecer é uma forma de morte. | A memória é central porque é ela que dá lastro à identidade. | Sem ela, somos apenas vultos.",
+            
+            // 12. Feedback Leitores
+            "Sim, e essa tem sido a parte mais gratificante. | O livro não é um mapa, talvez seja um espelho. | Tenho recebido retornos de leitores | que se viram na dor dos personagens. | O livro não diz para onde ir, | mas mostra quem você é quando olha para dentro.",
+            
+            // 13. Processo Criativo
+            "Foi um processo de escuta e descoberta. | As histórias não obedeceram a uma ordem lógica. | Elas foram despertadas, | como vultos surgindo na neblina. | Eu escrevia por impulso, | tentando capturar a essência de cada fragmento | antes que ele se dissipasse.",
+            
+            // 14. O que é o livro
+            "Para mim, ele é um relicário e uma lanterna. | É um relicário porque guarda coisas frágeis | que o mundo tenta esmagar. | E é uma lanterna porque ilumina o que está escondido, | permitindo que você veja suas próprias sombras. | É um convite para sentir, | mais do que para entender racionalmente.",
+            
+            // 15. Conto Difícil
+            "O conto O Jardim que Crescia para Trás foi um desafio. | Tecnicamente, construir a lógica de um tempo que flui ao contrário. | Emocionalmente, a história tocou em uma ferida profunda: | o peso dos caminhos que não tomamos | e das versões de nós mesmos que tivemos que abandonar.",
+            
+            // 16. Futuro
+            "A jornada está apenas começando. | O Volume dois, Contos de Mitologia e Alquimia Perdida, | vai aprofundar mitos ancestrais. | Já o Volume três, Contos de Sombras e Renascença, | trará o desfecho desse ciclo. | Podem esperar um mergulho ainda mais profundo | nos mistérios da alma."
+        ];
+
+        let synth = window.speechSynthesis;
+        let isPlaying = false;
+        let currentUtterance = null;
+        let timeouts = [];
+
+        function stopAudio() {
+            synth.cancel();
+            timeouts.forEach(clearTimeout);
+            timeouts = [];
+            isPlaying = false;
+            document.querySelectorAll('.question-btn').forEach(btn => btn.classList.remove('active'));
+        }
+
+        function playAnswer(index, btnElement) {
+            stopAudio(); // Para qualquer áudio anterior
+            
+            // Visual feedback
+            document.querySelectorAll('.question-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const text = scriptData[index];
+            const parts = text.split('|');
+            let delayAccumulator = 0;
+
+            parts.forEach((part, i) => {
+                // Tempo para começar a falar o bloco
+                let t1 = setTimeout(() => {
+                    speakText(part.trim());
+                }, delayAccumulator);
+                timeouts.push(t1);
+
+                // Cálculo aproximado da duração da fala + pausa para repetição
+                // Estimamos 100ms por caractere para falar + 1.5x esse tempo para você repetir
+                const estimatedSpeechTime = part.length * 60; // Ajuste fino da velocidade de leitura
+                const pauseTime = estimatedSpeechTime * 1.8; // Tempo para você repetir (1.8x o tempo da fala)
+                
+                delayAccumulator += (estimatedSpeechTime + pauseTime + 1000); // +1seg de segurança
+            });
+            
+            // Remove active class at the end
+            let tEnd = setTimeout(() => {
+                 btnElement.classList.remove('active');
+            }, delayAccumulator);
+            timeouts.push(tEnd);
+        }
+
+        function speakText(text) {
+            if (text.length === 0) return;
+            const utter = new SpeechSynthesisUtterance(text);
+            
+            // Tenta pegar vozes
+            const voices = synth.getVoices();
+            // Procura voz feminina Google PT-BR, ou cai para qualquer PT-BR
+            const voice = voices.find(v => v.name.includes('Google') && v.lang.includes('pt-BR')) || 
+                          voices.find(v => v.lang.includes('pt-BR'));
+            
+            if (voice) utter.voice = voice;
+            
+            utter.rate = 0.9; // Um pouco mais lento para clareza
+            utter.pitch = 1.0;
+            
+            synth.speak(utter);
+        }
+
+        // Carregar vozes (necessário em alguns navegadores)
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+    </script>
+</body>
+</html>
